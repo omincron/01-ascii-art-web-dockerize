@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Generator</title>
+    <style>
+        /* Base styles */
+        body {
+            --color: #2a2a2a;
+            background-color: #1a1a1a;
+            background-image: linear-gradient(0deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent),
+                linear-gradient(90deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent);
+            background-size: 55px 55px;
+            color: white;
+        }
+
+        /* Center everything */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            color: white;
+        }
+
+        /* Form elements */
+        form {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        textarea {
+            display: block;
+            margin: 5px 0;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: #333;
+            color: white;
+        }
+
+        select {
+            display: block;
+            margin: 5px 0;
+            padding: 5px;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        label {
+            color: white;
+        }
+
+        /* Smaller cool button */
+        .button {
+            all: unset;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 0.4em 1.5em;
+            border: mediumspringgreen solid 0.15em;
+            border-radius: 0.25em;
+            color: mediumspringgreen;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: border 300ms, color 300ms;
+            user-select: none;
+            margin-top: 20px;
+        }
+
+        .button p {
+            z-index: 1;
+        }
+
+        .button:hover {
+            color: #212121;
+        }
+
+        .button:active {
+            border-color: teal;
+        }
+
+        .button::after, .button::before {
+            content: "";
+            position: absolute;
+            width: 6em;
+            aspect-ratio: 1;
+            background: mediumspringgreen;
+            opacity: 50%;
+            border-radius: 50%;
+            transition: transform 500ms, background 300ms;
+        }
+
+        .button::before {
+            left: 0;
+            transform: translateX(-5em);
+        }
+
+        .button::after {
+            right: 0;
+            transform: translateX(5em);
+        }
+
+        .button:hover:before {
+            transform: translateX(-1em);
+        }
+
+        .button:hover:after {
+            transform: translateX(1em);
+        }
+
+        .button:active:before,
+        .button:active:after {
+            background: teal;
+        }
+
+        /* Theme switch styling */
+        .theme-link {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            text-decoration: none;
+            z-index: 1000;
+            cursor: pointer;
+            display: block;
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            z-index: 1000;
+        }
+        
+        .switch a {
+            text-decoration: none;
+            display: block;
+        }
+        
+        .switch label {
+            cursor: pointer;
+        }
+
+        /* Switch styles */
+        input {
+            display: none;
+        }
+
+        .on,.off {
+            position: absolute;
+            text-align: center;
+            text-shadow: inset 1px 1px 1px black;
+            width: 100%;
+        }
+
+        .on {
+            color: #fff;
+            top: 10px;
+            transition: all 0.1s;
+            font-family: sans-serif;
+        }
+
+        .off {
+            color: #636161;
+            bottom: 5px;
+            transition: all 0.1s;
+            transform: scaleY(0.85);
+        }
+
+        .but {
+            background-color: #000;
+            border-radius: 400px 400px 400px 400px / 400px 400px 300px 300px;
+            border-bottom-width: 0px;
+            box-shadow: inset 8px 6px 5px -7px rgba(0,0,0,1)
+                ,inset -8px 6px 5px -7px rgba(0,0,0,1)
+                ,inset 0 -3px 2px -2px rgba(200,200,200,.5)
+                ,0 3px 3px -2px rgba(0,0,0,1)
+                ,inset 0 -230px 60px -200px rgba(255,255,255,.2)
+                ,inset 0 220px 40px -200px rgba(0,0,0,.3);
+            display: block;
+            font-size: 17px;
+            height: 60px;
+            position: relative;
+            transition: all 0.2s;
+            width: 40px;
+        }
+
+        .back {
+            background-color: #000;
+            background-image: -webkit-linear-gradient(0deg, transparent 30%, transparent 65%)
+                ,-webkit-linear-gradient(0deg, rgba(245, 245, 245, 0) 30%, rgba(150,150,150,.1) 50%, rgba(150,150,150,0) 70%);
+            border-radius: 115px;
+            box-sizing: border-box;
+            height: 85px;
+            padding: 4px 4px;
+            transition: all 0.2s;
+            width: 50px;
+        }
+
+        input:checked + .back .on,
+        input:checked + .back .off {
+            text-shadow: inset 1px 1px 1px black;
+        }
+
+        input:checked + .back .on {
+            color: rgb(141, 141, 141);
+            top: 10px;
+            transform: scaleY(0.85);
+        }
+
+        input:checked + .back .off {
+            color: #fff;
+            bottom: 5px;
+            transform: scaleY(1);
+        }
+
+        input:checked + .back .but {
+            background: #232323;
+            background-image: -webkit-radial-gradient(55% 18%,circle closest-corner,rgba(0,0,0,.3) ,rgba(0,0,0,0));
+            border-radius: 410px 410px 410px 410px / 310px 310px 410px 410px;
+            box-shadow: inset 8px -4px 5px -7px rgba(0,0,0,1)
+                ,inset -8px -4px 5px -7px rgba(0,0,0,1)
+                , 0 -3px 8px -4px rgba(250,250,250,.4)
+                ,inset 0 3px 4px -2px rgba(10,10,10,1)
+                ,inset 0 280px 40px -200px rgba(0,0,0,.2)
+                ,inset 0 -200px 40px -200px rgba(180,180,180,.2);
+            margin-top: 20px;
+        }
+
+        input:checked + .back {
+            background-image: -webkit-linear-gradient(90deg, black 30%, transparent 65%)
+                ,-webkit-linear-gradient(180deg, rgba(250,250,250,0) 0%, rgba(250,250,250,.4) 50%, rgba(150,150,150,0) 100%);
+            box-shadow: 28px 28px 28px -28px rgba(0,0,0,.1)
+                ,-28px 28px 28px -22px rgba(0,0,0,.1)
+                ,0 30px 30px 0px rgba(0,0,0,.2)
+                ,inset 0 1px 2px 0 rgba(0,0,0,.6);
+            padding: 2px 4px;
+        }
+
+        .l,.r {
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .round,#onoff,.back,.but,.on,.off {
+            user-select: none;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .output-area h2 {
+            margin-bottom: 10px;
+        }
+
+        .output-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            font-family: monospace;
+            white-space: pre;
+            overflow: auto;
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+        }
+
+        /* Additional centering for form elements */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="switch">
+        <div class="round">
+            <a href="/" class="theme-link">
+                <input name="onoff" id="onoff" type="checkbox" checked>
+                <div class="back">
+                    <label for="onoff" class="but">
+                        <span class="on">0</span>
+                        <span class="off">I</span>
+                    </label>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="container">
+        <h1>ASCII Art Generator</h1>
+
+        <form action="/generate" method="post">
+            <input type="hidden" name="theme" value="dark">
+            <div class="form-group">
+                <label>Text:</label>
+                <textarea name="inputText" rows="4" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Banner Style:</label>
+                <select name="banner">
+                    <option value="standard">Standard</option>
+                    <option value="shadow">Shadow</option>
+                    <option value="thinkertoy">Thinkertoy</option>
+                </select>
+            </div>
+
+            <button class="button">
+                <p>Generate</p>
+            </button>
+        </form>
+
+        {{if .Art}}
+        <div class="output-area">
+            <h2>Your ASCII Art:</h2>
+            <textarea class="output-textarea" readonly>{{.Art}}</textarea>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>
