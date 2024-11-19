@@ -9,7 +9,7 @@ type Config struct {
 
 func Conf() *Config {
 	return &Config{
-		Port:         "localhost:8080",
+		Port:         ":8080",
 		TemplatePath: "templates/index.html",
 		BannerPath:   "banners",
 		StaticPath:   "static",
