@@ -1,17 +1,17 @@
 package config
 
 type Config struct {
-	Port              string
-	TemplatePathLight string
-	TemplatePathDark  string
-	BannerPath        string
+	Port         string
+	TemplatePath string
+	BannerPath   string
+	StaticPath   string
 }
 
 func Conf() *Config {
 	return &Config{
-		Port:              ":8080",
-		TemplatePathLight: "templates/index.html",
-		TemplatePathDark:  "templates/dark.html",
-		BannerPath:        "banners",
+		Port:         "localhost:8080",
+		TemplatePath: "templates/index.html",
+		BannerPath:   "banners",
+		StaticPath:   "static",
 	}
 }

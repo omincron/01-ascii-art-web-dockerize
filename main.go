@@ -1,8 +1,8 @@
 package main
 
 import (
-	"ascii-art-web/internal/config"
-	"ascii-art-web/internal/server"
+	"ascii-art-web-stylize/internal/config"
+	"ascii-art-web-stylize/internal/server"
 	"log"
 )
 

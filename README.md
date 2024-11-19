@@ -1,76 +1,85 @@
-ASCII Art Web Generator
-Overview
+Here's a README.md file based on the provided information:
 
-The ASCII Art Web Generator is a web application built using Go that allows users to create and download ASCII art from custom text input. Users can choose from various banner styles and toggle between light and dark themes for an improved user experience.
-Features
+# ASCII Art Web Generator
 
-    Generate ASCII art with customizable text and banner styles.
-    Choose between light and dark themes for display.
-    Export generated ASCII art as .txt or .doc files.
-    Input validation to ensure only supported characters are used.
+This project is a web application built using Go that allows users to create and download ASCII art from custom text input. It offers various banner styles, light and dark themes, input validation, and the ability to export generated ASCII art as .txt or .doc files.
 
-Project Structure
+## Table of Contents
 
-ascii-art-web/
-│
-├── internal/
-│   ├── config/              # Configuration management
-│   ├── handlers/            # HTTP request handlers
-│   ├── models/              # Data models for the application
-│   └── service/             # Core logic for ASCII art generation
-│
-├── templates/               # HTML templates for light and dark themes
-│
-└── main.go                  # Entry point of the application
+- [Getting Started](#getting-started)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Configuration](#configuration)
+- [Usage](#usage)
+- [Error Handling](#error-handling)
+- [Styling](#styling)
+- [Future Enhancements](#future-enhancements)
 
+## Getting Started
 
-Run the server:
+To run the ASCII Art Web Generator:
 
-    go run main.go
+1. Clone this repository
+2. Run the server:
+   ```bash
+   go run main.go
+   ```
+3. Access the web application by opening a web browser and navigating to http://localhost:8080
 
-    Access the web application: Open a web browser and go to http://localhost:8080.
+## Features
 
-Configuration
+- Generate ASCII art from custom text input
+- Multiple banner styles to choose from
+- Input validation
 
-The server configuration is managed by the config package. The default settings include:
+## Project Structure
 
-    Port: :8080
-    Template paths for light and dark themes: templates/index.html and templates/dark.html
-    Banner path: banners/
+The project has the following structure:
 
-These can be modified in internal/config/config.go or passed via environment variables as needed.
-Usage
+- `main.go`: Main entry point of the application
+- `banners/`: Contains text files for different banner styles
+- `internal/`: Contains the core application logic
+  - `config/`: Configuration-related code
+  - `handlers/`: HTTP request handlers
+  - `server/`: Server logic
+  - `service/`: Service implementations
+- `static/`: Static assets (including CSS)
+- `templates/`: HTML templates
 
-    Input your text into the provided text area.
-    Select a banner style from the dropdown menu.
-    Generate the ASCII art by clicking the Generate button.
-    View the output and copy it as needed.
-    Export the ASCII art by selecting a format (either .txt or .doc) and clicking the export button.
+## Configuration
 
-Error Handling
+Modify settings in `internal/config/config.go` or via environment variables.
 
-    Input validation ensures only Latin characters, numbers, and specified special characters are accepted.
-    Proper HTTP status codes and user-friendly error messages are provided for invalid requests or server issues.
+## Usage
 
-Code Highlights
-Key Packages and Functions:
+1. Input custom text
+2. Select a banner style
+3. Generate ASCII art
+4. Export the generated art in desired formats (.txt or .doc)
 
-    models/PageData: Struct used for storing page data, including ASCII art and theme information.
-    handlers/Handler: Contains methods for handling routes, including generating ASCII art and exporting files.
-    service/AsciiService: Core service responsible for ASCII art generation and banner processing.
-    config/Config: Stores configuration settings like port, template paths, and banner directory.
+## Error Handling
 
-Templates
+- Input validation ensures only supported characters are accepted
+- Proper HTTP status codes and user-friendly error messages are provided
 
-HTML templates are located in the templates/ directory and include:
+## Styling
 
-    index.html: Template for the light theme.
-    dark.html: Template for the dark theme.
+- A gradient background with animation
+- Custom styled form elements
+- Hover and focus effects
+- Custom scrollbars
+- Loading animations
 
-Both templates are used with Go's html/template package for server-side rendering.
-Future Enhancements
+## Future Enhancements
 
-    Add support for more ASCII art styles and custom fonts.
-    Enhance the UI/UX for better interaction and responsiveness.
-    Provide more export formats like PDF or PNG.
-    Implement user authentication for saving generated art.
+- Add more ASCII art styles
+- Implement custom fonts
+- Improve UI/UX
+- Add more export formats
+- Implement user authentication
+
+## Contributing
+
+Cemvalot
+Pkalliag
+Gpatoula

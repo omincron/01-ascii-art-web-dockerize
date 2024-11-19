@@ -1,16 +1,16 @@
-// internal/service/ascii_service.go
 package service
 
 import (
-	"ascii-art-web/internal/config"
+	"ascii-art-web-stylize/internal/config"
 	"fmt"
 	"os"
 	"strings"
 )
 
+// AsciiService handles ASCII art generation with different banner styles
 type AsciiService struct {
 	cfg          *config.Config
-	validBanners map[string]bool
+	validBanners map[string]bool // Map of supported banner styles
 }
 
 func New(cfg *config.Config) *AsciiService {
@@ -24,7 +24,6 @@ func New(cfg *config.Config) *AsciiService {
 	}
 }
 
-// DecToLine converts ASCII decimal to line number
 func (s *AsciiService) DecToLine(dec int) int {
 	if dec >= 32 && dec <= 126 {
 		return (dec - 32) * 9
@@ -32,7 +31,6 @@ func (s *AsciiService) DecToLine(dec int) int {
 	return 0
 }
 
-// PrintLinesFromIndices gets the specific line from banner content
 func (s *AsciiService) PrintLinesFromIndices(lines []string, index int) string {
 	if index < 0 || index >= len(lines) {
 		return ""
@@ -51,24 +49,21 @@ func (s *AsciiService) GenerateASCIIArt(input, banner string) (string, error) {
 		return "", fmt.Errorf("failed to load banner file: %v", err)
 	}
 
-	// Split content into lines, handling different line endings
 	lines := strings.Split(strings.ReplaceAll(string(content), "\r\n", "\n"), "\n")
+
 	var result strings.Builder
 
-	// Process each line of input text
 	for _, word := range strings.Split(input, "\n") {
 		if word == "" {
 			result.WriteString("\n")
 			continue
 		}
 
-		// Convert characters to line indices
 		charIndices := make([]int, len(word))
 		for i, char := range word {
 			charIndices[i] = s.DecToLine(int(char))
 		}
 
-		// Build ASCII art line by line
 		for line := 1; line < 9; line++ {
 			for i := 0; i < len(word); i++ {
 				result.WriteString(s.PrintLinesFromIndices(lines, charIndices[i]+line))
@@ -81,6 +76,7 @@ func (s *AsciiService) GenerateASCIIArt(input, banner string) (string, error) {
 	return result.String(), nil
 }
 
+// GetAvailableBanners returns a list of all available banner styles from the banner directory
 func (s *AsciiService) GetAvailableBanners() ([]string, error) {
 	files, err := os.ReadDir(s.cfg.BannerPath)
 	if err != nil {
@@ -97,6 +93,5 @@ func (s *AsciiService) GetAvailableBanners() ([]string, error) {
 	if len(banners) == 0 {
 		return nil, fmt.Errorf("no banner files found")
 	}
-
 	return banners, nil
 }
