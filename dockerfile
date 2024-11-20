@@ -1,9 +1,6 @@
 # Stage 1: Build the Go binary
 FROM golang:1.22-alpine AS builder
 
-# Install build dependencies (if required)
-RUN apk add --no-cache git gcc musl-dev
-
 # Set the working directory inside the container
 WORKDIR /app
 
@@ -30,6 +27,10 @@ COPY --from=builder /app/ascii-art-web-dockerize .
 COPY --from=builder /app/templates ./templates
 COPY --from=builder /app/banners ./banners
 COPY --from=builder /app/static ./static
+
+# Install bash and core utilities (optional)
+RUN apk add --no-cache bash
+
 # Expose the port your Go server listens on
 EXPOSE 8080
 
