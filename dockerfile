@@ -1,6 +1,10 @@
 # Stage 1: Build the Go binary
 FROM golang:1.22-alpine AS builder
 
+LABEL maintainer="gpatoula, pkalliag, cemvalot"
+LABEL version="1.0"
+LABEL description="An ASCII Art Web Application Dockerize"
+
 # Set the working directory inside the container
 WORKDIR /app
 
