@@ -1,34 +1,36 @@
 # Stage 1: Build the Go binary
-FROM golang:1.22 AS builder
+FROM golang:1.22-alpine AS builder
+
+# Install build dependencies (if required)
+RUN apk add --no-cache git gcc musl-dev
 
 # Set the working directory inside the container
 WORKDIR /app
 
-# Copy go.mod and download dependencies
+# Copy go.mod and go.sum files
 COPY go.mod ./
+
+# Download dependencies
 RUN go mod download
 
-# Copy the rest of the source code
+# Copy the source code
 COPY . .
 
-# Build the binary
-RUN CGO_ENABLED=0 GOOS=linux go build -o ascii-art-web-dockerize .
-# Stage 2: Create a smaller image with only the binary
+# Build the Go application with verbose output
+RUN go build -v -o ascii-art-web-dockerize .
+
+# Stage 2: Create a minimal image with the binary
 FROM alpine:3.18
 
-# Set the working directory in the container
+# Set the working directory
 WORKDIR /root/
 
-# Copy the built binary from the builder stage
+# Copy the binary and necessary directories from the builder stage
 COPY --from=builder /app/ascii-art-web-dockerize .
-
-# Copy the templates folder to ensure it's available at runtime
 COPY --from=builder /app/templates ./templates
-
-# Copy the banners folder to ensure it's available at runtime
 COPY --from=builder /app/banners ./banners
-
-# Expose the port that your Go server listens on
+COPY --from=builder /app/static ./static
+# Expose the port your Go server listens on
 EXPOSE 8080
 
 # Command to run the binary
